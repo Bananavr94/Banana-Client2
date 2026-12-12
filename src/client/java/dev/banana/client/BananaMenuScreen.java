@@ -5,42 +5,36 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public final class BananaMenuScreen extends Screen {
-    private static boolean xrayEnabled;
-    private static boolean flyEnabled;
-    private static boolean blockFinderEnabled;
-    private static boolean instantMineEnabled;
-
     public BananaMenuScreen() {
         super(Component.literal("Banana Client"));
     }
 
     @Override
     protected void init() {
-        int left = this.width / 2 - 100;
-        int top = this.height / 2 - 65;
+        int left = this.width / 2 - 105;
+        int top = this.height / 2 - 85;
 
-        addRenderableWidget(Button.builder(toggleText("X-Ray", xrayEnabled), button -> {
-            xrayEnabled = !xrayEnabled;
-            button.setMessage(toggleText("X-Ray", xrayEnabled));
-        }).bounds(left, top, 200, 20).build());
-
-        addRenderableWidget(Button.builder(toggleText("Fly", flyEnabled), button -> {
-            flyEnabled = !flyEnabled;
-            button.setMessage(toggleText("Fly", flyEnabled));
-        }).bounds(left, top + 25, 200, 20).build());
-
-        addRenderableWidget(Button.builder(toggleText("Block Finder", blockFinderEnabled), button -> {
-            blockFinderEnabled = !blockFinderEnabled;
-            button.setMessage(toggleText("Block Finder", blockFinderEnabled));
-        }).bounds(left, top + 50, 200, 20).build());
-
-        addRenderableWidget(Button.builder(toggleText("Instant Mine", instantMineEnabled), button -> {
-            instantMineEnabled = !instantMineEnabled;
-            button.setMessage(toggleText("Instant Mine", instantMineEnabled));
-        }).bounds(left, top + 75, 200, 20).build());
-
+        addRenderableWidget(toggle("X-Ray / Ore Finder", BananaFeatures.xrayEnabled,
+            value -> BananaFeatures.xrayEnabled = value, left, top));
+        addRenderableWidget(toggle("Fly (server permission)", BananaFeatures.flyEnabled,
+            value -> BananaFeatures.flyEnabled = value, left, top + 24));
+        addRenderableWidget(toggle("Block Finder", BananaFeatures.blockFinderEnabled,
+            value -> BananaFeatures.blockFinderEnabled = value, left, top + 48));
+        addRenderableWidget(toggle("Instant Mine (permission)", BananaFeatures.instantMineEnabled,
+            value -> BananaFeatures.instantMineEnabled = value, left, top + 72));
+        addRenderableWidget(toggle("Player Radar", BananaFeatures.playerRadarEnabled,
+            value -> BananaFeatures.playerRadarEnabled = value, left, top + 96));
         addRenderableWidget(Button.builder(Component.literal("Close"), button -> onClose())
-                .bounds(left, top + 105, 200, 20).build());
+            .bounds(left, top + 126, 210, 20).build());
+    }
+
+    private Button toggle(String name, boolean enabled, java.util.function.Consumer<Boolean> setter,
+                          int x, int y) {
+        return Button.builder(toggleText(name, enabled), button -> {
+            boolean next = !enabled;
+            setter.accept(next);
+            button.setMessage(toggleText(name, next));
+        }).bounds(x, y, 210, 20).build();
     }
 
     private static Component toggleText(String name, boolean enabled) {
