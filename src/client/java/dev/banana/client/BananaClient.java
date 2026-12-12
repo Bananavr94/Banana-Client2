@@ -2,7 +2,6 @@ package dev.banana.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.Minecraft;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -15,8 +14,8 @@ public final class BananaClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             boolean shiftDown = client.options.keyShift.isDown();
-            if (shiftDown && !wasShiftDown && client.screen == null) {
-                client.setScreen(new BananaMenuScreen());
+            if (shiftDown && !wasShiftDown && client.gui.screen() == null) {
+                client.gui.setScreen(new BananaMenuScreen());
             }
             wasShiftDown = shiftDown;
         });
