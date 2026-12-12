@@ -12,7 +12,9 @@ public final class BananaClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        BananaFeatures.registerHud();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            BananaFeatures.tick(client);
             boolean shiftDown = client.options.keyShift.isDown();
             if (shiftDown && !wasShiftDown && client.gui.screen() == null) {
                 client.gui.setScreen(new BananaMenuScreen());
