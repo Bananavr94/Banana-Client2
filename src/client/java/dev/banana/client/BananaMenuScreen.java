@@ -1,9 +1,9 @@
 package dev.banana.client;
 
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 
 public final class BananaMenuScreen extends Screen {
     private static boolean xrayEnabled;
@@ -12,7 +12,7 @@ public final class BananaMenuScreen extends Screen {
     private static boolean instantMineEnabled;
 
     public BananaMenuScreen() {
-        super(Text.literal("Banana Client"));
+        super(Component.literal("Banana Client"));
     }
 
     @Override
@@ -20,46 +20,46 @@ public final class BananaMenuScreen extends Screen {
         int left = this.width / 2 - 100;
         int top = this.height / 2 - 65;
 
-        addDrawableChild(ButtonWidget.builder(toggleText("X-Ray", xrayEnabled), button -> {
+        addRenderableWidget(Button.builder(toggleText("X-Ray", xrayEnabled), button -> {
             xrayEnabled = !xrayEnabled;
             button.setMessage(toggleText("X-Ray", xrayEnabled));
-        }).dimensions(left, top, 200, 20).build());
+        }).bounds(left, top, 200, 20).build());
 
-        addDrawableChild(ButtonWidget.builder(toggleText("Fly", flyEnabled), button -> {
+        addRenderableWidget(Button.builder(toggleText("Fly", flyEnabled), button -> {
             flyEnabled = !flyEnabled;
             button.setMessage(toggleText("Fly", flyEnabled));
-        }).dimensions(left, top + 25, 200, 20).build());
+        }).bounds(left, top + 25, 200, 20).build());
 
-        addDrawableChild(ButtonWidget.builder(toggleText("Block Finder", blockFinderEnabled), button -> {
+        addRenderableWidget(Button.builder(toggleText("Block Finder", blockFinderEnabled), button -> {
             blockFinderEnabled = !blockFinderEnabled;
             button.setMessage(toggleText("Block Finder", blockFinderEnabled));
-        }).dimensions(left, top + 50, 200, 20).build());
+        }).bounds(left, top + 50, 200, 20).build());
 
-        addDrawableChild(ButtonWidget.builder(toggleText("Instant Mine", instantMineEnabled), button -> {
+        addRenderableWidget(Button.builder(toggleText("Instant Mine", instantMineEnabled), button -> {
             instantMineEnabled = !instantMineEnabled;
             button.setMessage(toggleText("Instant Mine", instantMineEnabled));
-        }).dimensions(left, top + 75, 200, 20).build());
+        }).bounds(left, top + 75, 200, 20).build());
 
-        addDrawableChild(ButtonWidget.builder(Text.literal("Close"), button -> close())
-                .dimensions(left, top + 105, 200, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Close"), button -> onClose())
+                .bounds(left, top + 105, 200, 20).build());
     }
 
-    private static Text toggleText(String name, boolean enabled) {
-        return Text.literal(name + ": " + (enabled ? "ON" : "OFF"));
+    private static Component toggleText(String name, boolean enabled) {
+        return Component.literal(name + ": " + (enabled ? "ON" : "OFF"));
     }
 
     @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, height / 2 - 91, 0xFFFFD21C);
-        context.drawCenteredTextWithShadow(textRenderer,
-                Text.literal("Mode switches are UI placeholders; gameplay effects are not implemented yet."),
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics, mouseX, mouseY, partialTick);
+        graphics.drawCenteredString(font, title, width / 2, height / 2 - 91, 0xFFFFD21C);
+        graphics.drawCenteredString(font,
+                Component.literal("Menu only: feature effects are not implemented yet."),
                 width / 2, height / 2 + 65, 0xFFFFFFFF);
-        super.render(context, mouseX, mouseY, delta);
+        super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
-    public boolean shouldPause() {
+    public boolean isPauseScreen() {
         return false;
     }
 }
