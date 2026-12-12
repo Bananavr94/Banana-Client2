@@ -1,6 +1,5 @@
 package dev.banana.client;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -46,16 +45,6 @@ public final class BananaMenuScreen extends Screen {
 
     private static Component toggleText(String name, boolean enabled) {
         return Component.literal(name + ": " + (enabled ? "ON" : "OFF"));
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, height / 2 - 91, 0xFFFFD21C);
-        graphics.drawCenteredString(font,
-                Component.literal("Menu only: feature effects are not implemented yet."),
-                width / 2, height / 2 + 65, 0xFFFFFFFF);
-        super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
