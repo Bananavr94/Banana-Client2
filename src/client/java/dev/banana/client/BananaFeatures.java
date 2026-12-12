@@ -23,6 +23,24 @@ public final class BananaFeatures {
     private static final List<String> ORES = new ArrayList<>();
     private static int scanTicks;
 
+    public static void setPlayerRadarEnabled(boolean enabled) {
+        playerRadarEnabled = enabled;
+        Minecraft client = Minecraft.getInstance();
+        if (client.level != null) {
+            for (Player other : client.level.players()) {
+                if (other != client.player) other.setGlowingTag(enabled);
+            }
+        }
+    }
+
+    public static void setFlyEnabled(boolean enabled) {
+        flyEnabled = enabled;
+        Minecraft client = Minecraft.getInstance();
+        if (client.player != null && client.player.getAbilities().mayfly) {
+            client.player.getAbilities().flying = enabled;
+        }
+    }
+
     private BananaFeatures() {}
 
     public static void registerHud() {
@@ -73,6 +91,10 @@ public final class BananaFeatures {
         if (client.player == null || client.level == null) {
             ORES.clear();
             return;
+        }
+
+        for (Player other : client.level.players()) {
+            if (other != client.player) other.setGlowingTag(playerRadarEnabled);
         }
         if (++scanTicks < 10) return;
         scanTicks = 0;
